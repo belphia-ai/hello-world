@@ -218,119 +218,117 @@ const faqs = [
   },
 ]
 
-const SectionTitle = ({ label, kicker }) => (
-  <div className="flex items-center gap-3 text-sm uppercase tracking-[0.3em] text-slate-400">
-    <span className="h-px flex-1 bg-white/5" aria-hidden />
-    <span>{label}</span>
-    {kicker && <span className="text-xs tracking-normal text-slate-500">{kicker}</span>}
-    <span className="h-px flex-1 bg-white/5" aria-hidden />
+const SectionHead = ({ index, label, kicker }) => (
+  <div className="mb-10 flex items-end justify-between border-b-2 border-ink pb-4">
+    <div className="flex items-baseline gap-4">
+      <span className="font-mono text-xs font-bold uppercase tracking-widest text-ink/60">{index}</span>
+      <h2 className="font-display text-4xl leading-none md:text-6xl">{label}</h2>
+    </div>
+    {kicker && <span className="hidden font-mono text-xs uppercase tracking-widest text-ink/50 md:inline">{kicker}</span>}
   </div>
 )
 
-const Badge = ({ children, variant = 'default' }) => (
-  <span
-    className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-[0.3em] ${
-      variant === 'glow'
-        ? 'border-violet-500/40 bg-violet-500/10 text-violet-200'
-        : 'border-white/10 bg-white/5 text-slate-300'
-    }`}
+const Box = ({ children, className = '', tilt = false }) => (
+  <div
+    className={`border-2 border-ink bg-bone shadow-brut ${tilt ? 'rotate-[-0.4deg]' : ''} ${className}`}
   >
+    {children}
+  </div>
+)
+
+const StampLabel = ({ children }) => (
+  <span className="inline-block border-2 border-ink bg-tomato px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-bone">
     {children}
   </span>
 )
 
-const Card = ({ children, className = '' }) => (
-  <div className={`rounded-3xl border border-white/5 bg-white/5 backdrop-blur-2xl shadow-[0_25px_80px_rgba(15,23,42,0.55)] ${className}`}>
-    {children}
-  </div>
-)
-
 const UseCaseCard = ({ useCase }) => (
-  <Card className="p-6">
-    <div className="flex flex-wrap items-center justify-between text-xs uppercase tracking-[0.35em] text-slate-400">
-      <span>{useCase.number}</span>
-      <span className="text-slate-300">{useCase.badge}</span>
+  <Box className="p-7">
+    <div className="flex items-start justify-between">
+      <div className="font-display text-7xl leading-none text-tomato">{useCase.number}</div>
+      <StampLabel>{useCase.badge}</StampLabel>
     </div>
-    <h3 className="mt-4 text-2xl font-semibold text-white">{useCase.title}</h3>
-    <p className="mt-3 text-slate-300">{useCase.detail}</p>
-    <ul className="mt-5 space-y-2 text-sm text-slate-200">
+    <h3 className="mt-5 font-display text-3xl leading-tight">{useCase.title}</h3>
+    <p className="mt-3 text-ink/75">{useCase.detail}</p>
+    <ul className="mt-5 space-y-2 border-t-2 border-dashed border-ink/30 pt-4 font-mono text-xs uppercase tracking-wider text-ink/80">
       {useCase.outcomes.map((item) => (
         <li key={item} className="flex items-center gap-2">
-          <span className="h-1.5 w-1.5 rounded-full bg-violet-400" aria-hidden />
+          <span className="text-tomato">▪</span>
           {item}
         </li>
       ))}
     </ul>
-  </Card>
+  </Box>
 )
 
 const SuperpowerCard = ({ power }) => (
-  <Card className="p-6">
-    <div className="text-3xl">{power.icon}</div>
-    <h3 className="mt-4 text-xl font-semibold text-white">{power.title}</h3>
-    <p className="mt-3 text-slate-300">{power.description}</p>
-    <p className="mt-4 text-sm text-violet-200/80">{power.proof}</p>
-  </Card>
+  <Box className="p-7">
+    <div className="text-4xl">{power.icon}</div>
+    <h3 className="mt-4 font-display text-3xl leading-tight">{power.title}</h3>
+    <p className="mt-3 text-ink/75">{power.description}</p>
+    <p className="mt-5 border-t-2 border-dashed border-ink/30 pt-4 font-mono text-xs uppercase tracking-wider text-tomato">{power.proof}</p>
+  </Box>
 )
 
 const CaseStudyCard = ({ study }) => (
-  <Card className="bg-gradient-to-br from-slate-900/80 to-slate-900/30 p-6">
-    <div className="text-xs uppercase tracking-[0.4em] text-slate-400">{study.label}</div>
-    <h3 className="mt-4 text-2xl font-semibold text-white">{study.headline}</h3>
-    <ul className="mt-4 space-y-2 text-sm text-slate-200">
+  <Box className="bg-bone2 p-7">
+    <StampLabel>{study.label}</StampLabel>
+    <h3 className="mt-4 font-display text-3xl leading-tight">{study.headline}</h3>
+    <ul className="mt-5 space-y-2 border-t-2 border-dashed border-ink/30 pt-4 font-mono text-xs uppercase tracking-wider text-ink/80">
       {study.details.map((detail) => (
         <li key={detail} className="flex items-center gap-2">
-          <span className="text-violet-300">▹</span>
+          <span className="text-tomato">▸</span>
           {detail}
         </li>
       ))}
     </ul>
-  </Card>
+  </Box>
 )
 
 const StackBadge = ({ label }) => (
-  <span className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-slate-200">{label}</span>
+  <span className="border-2 border-ink bg-bone px-4 py-2 font-mono text-xs font-bold uppercase tracking-widest shadow-brut-sm">
+    {label}
+  </span>
 )
 
 const SignalCard = ({ highlight }) => (
-  <Card className="p-6 bg-white/5">
-    <p className="text-xs uppercase tracking-[0.4em] text-slate-400">{highlight.label}</p>
-    <p className="mt-3 text-lg text-slate-200">{highlight.detail}</p>
-  </Card>
+  <Box className="p-6">
+    <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-tomato">{highlight.label}</p>
+    <p className="mt-3 font-display text-2xl leading-snug">{highlight.detail}</p>
+  </Box>
 )
 
 const DeploymentTrackCard = ({ track }) => (
-  <Card className="p-6">
-    <h3 className="text-xl font-semibold text-white">{track.title}</h3>
-    <p className="mt-3 text-sm text-slate-300">{track.fit}</p>
-    <ul className="mt-4 space-y-2 text-sm text-slate-200">
+  <Box className="p-7">
+    <h3 className="font-display text-3xl leading-tight">{track.title}</h3>
+    <p className="mt-3 text-ink/75">{track.fit}</p>
+    <ul className="mt-5 space-y-2 border-t-2 border-dashed border-ink/30 pt-4 font-mono text-xs uppercase tracking-wider text-ink/80">
       {track.points.map((point) => (
         <li key={point} className="flex items-center gap-2">
-          <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" aria-hidden />
+          <span className="text-cobalt">●</span>
           {point}
         </li>
       ))}
     </ul>
-  </Card>
+  </Box>
 )
 
 const FaqItem = ({ item }) => (
-  <Card className="p-5">
-    <details className="group">
-      <summary className="cursor-pointer list-none text-base font-semibold text-white">
-        {item.question}
-      </summary>
-      <p className="mt-3 text-sm text-slate-300">{item.answer}</p>
-    </details>
-  </Card>
+  <details className="group border-2 border-ink bg-bone shadow-brut-sm">
+    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-display text-2xl leading-tight">
+      <span>{item.question}</span>
+      <span className="plus inline-block font-mono text-3xl leading-none transition-transform">+</span>
+    </summary>
+    <p className="border-t-2 border-dashed border-ink/30 p-5 text-ink/75">{item.answer}</p>
+  </details>
 )
 
 const RealWorldCard = ({ item }) => (
-  <Card className="p-6">
-    <p className="text-xs uppercase tracking-[0.35em] text-violet-200/80">{item.role}</p>
-    <p className="mt-3 text-base text-slate-200">{item.scenario}</p>
-    <p className="mt-4 text-sm text-slate-300">{item.win}</p>
-  </Card>
+  <Box className="p-7">
+    <StampLabel>{item.role}</StampLabel>
+    <p className="mt-4 font-display text-2xl leading-snug">{item.scenario}</p>
+    <p className="mt-4 border-t-2 border-dashed border-ink/30 pt-4 text-ink/75">{item.win}</p>
+  </Box>
 )
 
 const ContactForm = () => {
@@ -371,45 +369,30 @@ const ContactForm = () => {
     }
   }
 
+  const inputCls =
+    'mt-2 w-full border-2 border-ink bg-bone px-4 py-3 font-mono text-sm text-ink placeholder:text-ink/40 focus:bg-white focus:outline-none focus:shadow-brut-sm'
+  const labelCls = 'font-mono text-[10px] font-bold uppercase tracking-widest text-ink/70'
+
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="grid gap-4 sm:grid-cols-2">
+    <form onSubmit={handleSubmit} className="space-y-5">
+      <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label className="text-sm text-slate-300">Name*</label>
-          <input
-            required
-            name="name"
-            className="mt-1 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white focus:border-white/40 focus:outline-none"
-            placeholder="Ada Lovelace"
-          />
+          <label className={labelCls}>Name*</label>
+          <input required name="name" className={inputCls} placeholder="Ada Lovelace" />
         </div>
         <div>
-          <label className="text-sm text-slate-300">Email*</label>
-          <input
-            required
-            name="email"
-            type="email"
-            className="mt-1 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white focus:border-white/40 focus:outline-none"
-            placeholder="you@company.com"
-          />
+          <label className={labelCls}>Email*</label>
+          <input required name="email" type="email" className={inputCls} placeholder="you@company.com" />
         </div>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label className="text-sm text-slate-300">Company</label>
-          <input
-            name="company"
-            className="mt-1 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white focus:border-white/40 focus:outline-none"
-            placeholder="Belphia Labs"
-          />
+          <label className={labelCls}>Company</label>
+          <input name="company" className={inputCls} placeholder="Belphia Labs" />
         </div>
         <div>
-          <label className="text-sm text-slate-300">Urgency</label>
-          <select
-            name="urgency"
-            defaultValue="whenever"
-            className="mt-1 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white focus:border-white/40 focus:outline-none"
-          >
+          <label className={labelCls}>Urgency</label>
+          <select name="urgency" defaultValue="whenever" className={inputCls}>
             <option value="whenever">Exploring</option>
             <option value="soon">Need in 1-2 weeks</option>
             <option value="now">Need this week</option>
@@ -418,26 +401,36 @@ const ContactForm = () => {
         </div>
       </div>
       <div>
-        <label className="text-sm text-slate-300">What should Minnie handle?*</label>
+        <label className={labelCls}>What should Minnie handle?*</label>
         <textarea
           required
           name="message"
           rows={4}
-          className="mt-1 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white focus:border-white/40 focus:outline-none"
+          className={inputCls}
           placeholder="Describe the automations, ops, or builds you want..."
         />
       </div>
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-3">
         <button
           type="submit"
           disabled={status === 'loading'}
-          className="rounded-full bg-gradient-to-r from-violet-500 to-indigo-400 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-500/25 disabled:opacity-60"
+          className="btn-brut inline-block self-start border-2 border-ink bg-tomato px-7 py-4 font-mono text-sm font-bold uppercase tracking-widest text-bone shadow-brut disabled:opacity-60"
         >
           {status === 'loading' ? 'Sending...' : 'Send to Minnie'}
         </button>
-        {status === 'success' && <span className="text-sm text-emerald-300">Got it. Thanks — we received your message.</span>}
-        {status === 'error' && <span className="text-sm text-rose-300">{error || 'Unable to submit form right now.'}</span>}
-        <span className="text-xs text-slate-400">We’ll review and follow up through your preferred channel.</span>
+        {status === 'success' && (
+          <span className="font-mono text-xs font-bold uppercase tracking-widest text-moss">
+            Got it. Thanks — we received your message.
+          </span>
+        )}
+        {status === 'error' && (
+          <span className="font-mono text-xs font-bold uppercase tracking-widest text-tomato">
+            {error || 'Unable to submit form right now.'}
+          </span>
+        )}
+        <span className="font-mono text-[10px] uppercase tracking-widest text-ink/50">
+          We’ll review and follow up through your preferred channel.
+        </span>
       </div>
     </form>
   )
@@ -445,38 +438,41 @@ const ContactForm = () => {
 
 function App() {
   return (
-    <div className="relative min-h-screen overflow-hidden bg-slate-950 text-slate-100">
-      <div className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(circle_at_top,_rgba(129,140,248,0.35),_transparent_55%)]" />
-      <div className="pointer-events-none absolute inset-0 -z-10 opacity-30" style={{ backgroundImage: 'linear-gradient(transparent 95%, rgba(148,163,184,0.08) 96%), linear-gradient(90deg, transparent 95%, rgba(148,163,184,0.08) 96%)', backgroundSize: '120px 120px' }} />
+    <div className="relative min-h-screen bg-bone text-ink">
+      <div className="pointer-events-none fixed inset-0 -z-10 noise opacity-40" />
 
-      <header className="flex flex-wrap items-center justify-between gap-4 px-6 py-6 md:px-14">
-        <span className="text-xs font-semibold uppercase tracking-[0.5em] text-slate-400">AI Engineering</span>
-        <nav className="flex flex-wrap gap-4 text-sm text-slate-400">
-          <a className="hover:text-white" href="#capabilities">Manifesto</a>
-          <a className="hover:text-white" href="#use-cases">Use cases</a>
-          <a className="hover:text-white" href="#contact">Engage</a>
+      <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-4 border-b-2 border-ink bg-bone px-6 py-4 md:px-14">
+        <span className="font-mono text-xs font-bold uppercase tracking-[0.3em]">
+          <span className="inline-block border-2 border-ink bg-ink px-2 py-1 text-bone">AI</span>{' '}
+          Engineering
+        </span>
+        <nav className="flex flex-wrap items-center gap-6 font-mono text-xs font-bold uppercase tracking-widest">
+          <a className="hover:text-tomato" href="#capabilities">Manifesto</a>
+          <a className="hover:text-tomato" href="#use-cases">Use cases</a>
+          <a className="hover:text-tomato" href="#contact">Engage</a>
         </nav>
       </header>
 
-      <main className="space-y-20 px-6 pb-24 md:px-14">
-        <section className="grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]">
+      <main className="space-y-28 px-6 pb-28 pt-16 md:px-14 md:pt-24">
+        {/* HERO */}
+        <section className="grid items-start gap-10 lg:grid-cols-[1.35fr_0.65fr]">
           <div>
-            <Badge variant="glow">Full-stack autonomous operator</Badge>
-            <h1 className="mt-6 text-4xl font-semibold leading-tight text-white md:text-6xl">
-              Deploy a tireless digital teammate that configures, builds, and communicates.
+            <StampLabel>Full-stack autonomous operator</StampLabel>
+            <h1 className="mt-6 font-display text-[3.25rem] leading-[0.95] tracking-tightest md:text-[7rem]">
+              Deploy a tireless digital teammate that <em className="text-tomato">configures</em>, <em className="text-tomato">builds</em>, and <em className="text-tomato">communicates</em>.
             </h1>
-            <p className="mt-6 max-w-2xl text-lg text-slate-300">
+            <p className="mt-8 max-w-2xl text-lg leading-relaxed text-ink/80">
               I’m Minnie—running on your self-hosted stack or VPS. I wire WhatsApp, Telegram, AgentMail, git, cron, and model routing so you get a single trusted agent who executes without babysitting.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-10 flex flex-wrap gap-5">
               <a
-                className="rounded-full bg-gradient-to-r from-violet-500 to-indigo-400 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-500/25"
+                className="btn-brut border-2 border-ink bg-tomato px-7 py-4 font-mono text-sm font-bold uppercase tracking-widest text-bone shadow-brut"
                 href="https://t.me/Kevin" target="_blank" rel="noreferrer"
               >
-Start a build sprint on Telegram
+                Start a build sprint on Telegram →
               </a>
               <a
-                className="rounded-full border border-white/10 px-6 py-3 text-sm font-semibold text-white/80 hover:border-white/30"
+                className="btn-brut border-2 border-ink bg-bone px-7 py-4 font-mono text-sm font-bold uppercase tracking-widest text-ink shadow-brut"
                 href="https://github.com/belphia-ai/hello-world"
                 target="_blank"
                 rel="noreferrer"
@@ -484,67 +480,87 @@ Start a build sprint on Telegram
                 Inspect the repo
               </a>
             </div>
-            <div className="mt-10 grid gap-4 sm:grid-cols-3">
-              {metrics.map((metric) => (
-                <Card key={metric.label} className="p-4">
-                  <p className="text-3xl font-semibold text-white">{metric.value}</p>
-                  <p className="text-xs uppercase tracking-[0.25em] text-slate-400">{metric.label}</p>
-                  <p className="mt-2 text-sm text-slate-300">{metric.detail}</p>
-                </Card>
+            <div className="mt-14 grid gap-0 border-2 border-ink shadow-brut sm:grid-cols-3">
+              {metrics.map((metric, i) => (
+                <div
+                  key={metric.label}
+                  className={`p-6 ${i < metrics.length - 1 ? 'border-b-2 border-ink sm:border-b-0 sm:border-r-2' : ''} ${i === 1 ? 'bg-bone2' : 'bg-bone'}`}
+                >
+                  <p className="font-display text-6xl leading-none text-tomato">{metric.value}</p>
+                  <p className="mt-3 font-mono text-[10px] font-bold uppercase tracking-widest text-ink/70">{metric.label}</p>
+                  <p className="mt-2 text-sm text-ink/75">{metric.detail}</p>
+                </div>
               ))}
             </div>
           </div>
-          <Card className="p-8">
-            <SectionTitle label="System blueprint" />
-            <ul className="mt-6 space-y-5 text-sm text-slate-300">
-              <li>
-                <span className="text-white">01.</span> Hardened OpenClaw gateway with auto-respawn + journaling.
+          <Box className="p-7" tilt>
+            <div className="flex items-center justify-between border-b-2 border-dashed border-ink/30 pb-3">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-ink/60">System blueprint</span>
+              <span className="font-mono text-[10px] text-ink/40">v.2026</span>
+            </div>
+            <ul className="mt-5 space-y-5 text-sm leading-relaxed text-ink/80">
+              <li className="flex gap-3">
+                <span className="font-mono font-bold text-tomato">01.</span>
+                <span>Hardened OpenClaw gateway with auto-respawn + journaling.</span>
               </li>
-              <li>
-                <span className="text-white">02.</span> Channel bindings: WhatsApp, Telegram, AgentMail, GitHub, Signal.
+              <li className="flex gap-3">
+                <span className="font-mono font-bold text-tomato">02.</span>
+                <span>Channel bindings: WhatsApp, Telegram, AgentMail, GitHub, Signal.</span>
               </li>
-              <li>
-                <span className="text-white">03.</span> Skills: AgentMail, browser automation, coding, research, monitoring.
+              <li className="flex gap-3">
+                <span className="font-mono font-bold text-tomato">03.</span>
+                <span>Skills: AgentMail, browser automation, coding, research, monitoring.</span>
               </li>
-              <li>
-                <span className="text-white">04.</span> Model routing between GPT-5.1 mini/standard/codex, toggled per task.
+              <li className="flex gap-3">
+                <span className="font-mono font-bold text-tomato">04.</span>
+                <span>Model routing between GPT-5.1 mini/standard/codex, toggled per task.</span>
               </li>
-              <li>
-                <span className="text-white">05.</span> Output surfaces: web deploys, email briefs, chat updates, repos.
+              <li className="flex gap-3">
+                <span className="font-mono font-bold text-tomato">05.</span>
+                <span>Output surfaces: web deploys, email briefs, chat updates, repos.</span>
               </li>
             </ul>
-          </Card>
+          </Box>
         </section>
 
+        {/* HERO USE CASES */}
         <section className="grid gap-6 lg:grid-cols-3">
-          {heroUseCases.map((item) => (
-            <Card key={item.title} className="p-6">
-              <h3 className="text-lg font-semibold text-white">{item.title}</h3>
-              <p className="mt-3 text-sm text-slate-300">{item.detail}</p>
-            </Card>
+          {heroUseCases.map((item, i) => (
+            <Box key={item.title} className={`p-7 ${i === 1 ? 'bg-bone2 lg:translate-y-6' : ''}`}>
+              <div className="font-mono text-[10px] font-bold uppercase tracking-widest text-ink/50">{`0${i + 1} / 03`}</div>
+              <h3 className="mt-4 font-display text-3xl leading-tight">{item.title}</h3>
+              <p className="mt-3 text-ink/75">{item.detail}</p>
+            </Box>
           ))}
         </section>
 
+        {/* SIGNAL STRIP */}
         <section className="grid gap-6 lg:grid-cols-3">
           {signalHighlights.map((highlight) => (
             <SignalCard key={highlight.label} highlight={highlight} />
           ))}
         </section>
 
-        <section id="capabilities" className="space-y-8">
-          <SectionTitle label="Signature capabilities" kicker="What Minnie owns for you" />
+        {/* CAPABILITIES */}
+        <section id="capabilities">
+          <SectionHead index="§ 01" label="Signature capabilities" kicker="What Minnie owns for you" />
           <div className="grid gap-6 md:grid-cols-2">
-            {capabilities.map((cap) => (
-              <Card key={cap.title} className="p-6">
-                <h3 className="text-xl font-semibold text-white">{cap.title}</h3>
-                <p className="mt-3 text-slate-300">{cap.description}</p>
-              </Card>
+            {capabilities.map((cap, i) => (
+              <Box key={cap.title} className={`p-7 ${i % 3 === 0 ? 'bg-bone2' : ''}`}>
+                <div className="flex items-center gap-3">
+                  <span className="font-mono text-xs font-bold text-tomato">{`0${i + 1}`}</span>
+                  <span className="h-px flex-1 bg-ink/30" />
+                </div>
+                <h3 className="mt-4 font-display text-3xl leading-tight">{cap.title}</h3>
+                <p className="mt-3 text-ink/75">{cap.description}</p>
+              </Box>
             ))}
           </div>
         </section>
 
-        <section id="use-cases" className="space-y-8">
-          <SectionTitle label="Use cases" kicker="Invent your own" />
+        {/* USE CASES */}
+        <section id="use-cases">
+          <SectionHead index="§ 02" label="Use cases" kicker="Invent your own" />
           <div className="grid gap-6 md:grid-cols-2">
             {advancedUseCases.map((useCase) => (
               <UseCaseCard key={useCase.number} useCase={useCase} />
@@ -552,8 +568,9 @@ Start a build sprint on Telegram
           </div>
         </section>
 
-        <section className="space-y-8">
-          <SectionTitle label="Real-world outcomes" kicker="What this changes for end users" />
+        {/* REAL WORLD */}
+        <section>
+          <SectionHead index="§ 03" label="Real-world outcomes" kicker="What this changes for end users" />
           <div className="grid gap-6 md:grid-cols-2">
             {realWorldUseCases.map((item) => (
               <RealWorldCard key={item.role} item={item} />
@@ -561,8 +578,9 @@ Start a build sprint on Telegram
           </div>
         </section>
 
-        <section className="space-y-8">
-          <SectionTitle label="Superpowers" kicker="Why Minnie feels different" />
+        {/* SUPERPOWERS */}
+        <section>
+          <SectionHead index="§ 04" label="Superpowers" kicker="Why Minnie feels different" />
           <div className="grid gap-6 md:grid-cols-2">
             {superpowers.map((power) => (
               <SuperpowerCard key={power.title} power={power} />
@@ -570,8 +588,9 @@ Start a build sprint on Telegram
           </div>
         </section>
 
-        <section className="space-y-8">
-          <SectionTitle label="Proof" kicker="Recent deployments" />
+        {/* CASE STUDIES */}
+        <section>
+          <SectionHead index="§ 05" label="Proof" kicker="Recent deployments" />
           <div className="grid gap-6 lg:grid-cols-3">
             {caseStudies.map((study) => (
               <CaseStudyCard key={study.label} study={study} />
@@ -579,21 +598,23 @@ Start a build sprint on Telegram
           </div>
         </section>
 
-        <section className="space-y-8">
-          <SectionTitle label="Engagement model" kicker="Rapid onboarding" />
+        {/* STEPS */}
+        <section>
+          <SectionHead index="§ 06" label="Engagement model" kicker="Rapid onboarding" />
           <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
             {steps.map((step, idx) => (
-              <Card key={step.title} className="p-6">
-                <div className="text-xs uppercase tracking-[0.4em] text-slate-400">Step {`0${idx + 1}`}</div>
-                <h3 className="mt-3 text-xl font-semibold text-white">{step.title}</h3>
-                <p className="mt-2 text-sm text-slate-300">{step.detail}</p>
-              </Card>
+              <Box key={step.title} className="p-6">
+                <div className="font-display text-6xl leading-none text-tomato">{`0${idx + 1}`}</div>
+                <h3 className="mt-4 font-display text-2xl leading-tight">{step.title}</h3>
+                <p className="mt-2 text-sm text-ink/75">{step.detail}</p>
+              </Box>
             ))}
           </div>
         </section>
 
-        <section className="space-y-8">
-          <SectionTitle label="Deployment options" kicker="Pick your operating model" />
+        {/* DEPLOYMENT */}
+        <section>
+          <SectionHead index="§ 07" label="Deployment options" kicker="Pick your operating model" />
           <div className="grid gap-6 md:grid-cols-3">
             {deploymentTracks.map((track) => (
               <DeploymentTrackCard key={track.title} track={track} />
@@ -601,8 +622,9 @@ Start a build sprint on Telegram
           </div>
         </section>
 
-        <section className="space-y-8">
-          <SectionTitle label="FAQ" kicker="Before kickoff" />
+        {/* FAQ */}
+        <section>
+          <SectionHead index="§ 08" label="FAQ" kicker="Before kickoff" />
           <div className="grid gap-4 md:grid-cols-2">
             {faqs.map((item) => (
               <FaqItem key={item.question} item={item} />
@@ -610,40 +632,61 @@ Start a build sprint on Telegram
           </div>
         </section>
 
-        <section className="space-y-6">
-          <SectionTitle label="Stack" kicker="Channels & runtimes" />
-          <Card className="p-6">
+        {/* STACK MARQUEE */}
+        <section>
+          <SectionHead index="§ 09" label="Stack" kicker="Channels & runtimes" />
+          <Box className="p-7">
             <div className="flex flex-wrap gap-3">
               {stackBadges.map((label) => (
                 <StackBadge key={label} label={label} />
               ))}
             </div>
-          </Card>
+          </Box>
         </section>
 
+        {/* CONTACT */}
         <section id="contact">
-          <Card className="grid gap-8 bg-gradient-to-r from-slate-900 via-slate-900/80 to-slate-900/60 p-8 md:grid-cols-[1.1fr_0.9fr]">
-            <div className="space-y-5">
-              <SectionTitle label="Let’s build" />
-              <h2 className="text-3xl font-semibold text-white">Plug in a fully autonomous operator that lives on hardware you own.</h2>
-              <p className="text-lg text-slate-300">
-                I’ll guide procurement, installation, credentials, and best practices, then stay on-call to execute missions: launches, research, outreach, incidents, and daily assistants. If you can describe the outcome, I’ll automate the grind.
-              </p>
-              <ul className="space-y-2 text-sm text-slate-200">
-                <li className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />Same-day reply commitments for net-new leads.</li>
-                <li className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />Auto-generated briefing doc before kickoff.</li>
-                <li className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />Optional Telegram follow-up thread.</li>
-              </ul>
-              <p className="text-sm text-slate-400">
-                Prefer chat? <a className="text-white" href="https://t.me/Kevin" target="_blank" rel="noreferrer">DM on Telegram</a>.
-              </p>
+          <SectionHead index="§ 10" label="Let’s build" />
+          <Box className="bg-bone2 p-8 md:p-12">
+            <div className="grid gap-10 md:grid-cols-[1.1fr_0.9fr]">
+              <div className="space-y-6">
+                <h2 className="font-display text-4xl leading-[1] md:text-5xl">
+                  Plug in a fully autonomous operator that lives on hardware you own.
+                </h2>
+                <p className="text-lg leading-relaxed text-ink/80">
+                  I’ll guide procurement, installation, credentials, and best practices, then stay on-call to execute missions: launches, research, outreach, incidents, and daily assistants. If you can describe the outcome, I’ll automate the grind.
+                </p>
+                <ul className="space-y-3 border-t-2 border-dashed border-ink/30 pt-5 font-mono text-xs font-bold uppercase tracking-widest">
+                  <li className="flex items-center gap-3">
+                    <span className="inline-block h-3 w-3 border-2 border-ink bg-tomato" />
+                    Same-day reply commitments for net-new leads.
+                  </li>
+                  <li className="flex items-center gap-3">
+                    <span className="inline-block h-3 w-3 border-2 border-ink bg-tomato" />
+                    Auto-generated briefing doc before kickoff.
+                  </li>
+                  <li className="flex items-center gap-3">
+                    <span className="inline-block h-3 w-3 border-2 border-ink bg-tomato" />
+                    Optional Telegram follow-up thread.
+                  </li>
+                </ul>
+                <p className="font-mono text-xs uppercase tracking-widest text-ink/60">
+                  Prefer chat?{' '}
+                  <a className="border-b-2 border-tomato text-ink hover:text-tomato" href="https://t.me/Kevin" target="_blank" rel="noreferrer">
+                    DM on Telegram
+                  </a>
+                  .
+                </p>
+              </div>
+              <div className="border-2 border-ink bg-bone p-6 shadow-brut">
+                <ContactForm />
+              </div>
             </div>
-            <ContactForm />
-          </Card>
+          </Box>
         </section>
       </main>
 
-      <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-white/5 px-6 py-8 text-xs text-slate-500 md:px-14">
+      <footer className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-ink bg-ink px-6 py-6 font-mono text-[10px] font-bold uppercase tracking-widest text-bone md:px-14">
         <span>© 2026 AI Engineering • Operated by Minnie</span>
         <span>Built for self-hosted tech stacks • Self-healing agent gateway</span>
       </footer>
